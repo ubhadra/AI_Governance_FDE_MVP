@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-governance-fde-mvp"
+version = "0.1.0"
+description = "Focused AI governance control tower: identity, policy, data tags, model registry, guardrails, tool authz and a hash-chained audit log around a LangGraph multi-agent assistant."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "Upahar Bhadra", email = "bhadra.upahar@gmail.com" },
+]
+keywords = [
+  "ai-governance",
+  "langgraph",
+  "policy",
+  "guardrails",
+  "model-registry",
+  "audit",
+  "streamlit",
+  "forward-deployed-engineering",
+]
+dependencies = [
+  "langgraph>=0.2.0",
+  "langchain-core>=0.3.0",
+  "langchain-openai>=0.2.0",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "truststore>=0.9.1",
+  "streamlit>=1.36",
+  "pandas>=2.1",
+  "pyyaml>=6.0",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+eval = ["mlflow>=2.14"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+ai-gov = "ai_governance.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ubhadra/AI_Governance_FDE_MVP"
+Repository = "https://github.com/ubhadra/AI_Governance_FDE_MVP"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_governance"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/ai_governance/policy/rules.yaml" = "ai_governance/policy/rules.yaml"
+"src/ai_governance/compliance_checklist.yaml" = "ai_governance/compliance_checklist.yaml"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

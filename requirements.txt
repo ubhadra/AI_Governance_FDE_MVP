@@ -1,0 +1,2 @@
+# Install the project instead: pip install -e ".[dev]"
+-e .[dev]
