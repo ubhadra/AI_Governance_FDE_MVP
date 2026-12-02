@@ -1,0 +1,55 @@
+# Central policy pack for the AI Governance FDE MVP.
+# Roles: customer, support_agent, billing_agent, admin
+
+routes:
+  order_agent:
+    - customer
+    - support_agent
+    - billing_agent
+    - admin
+  billing_agent:
+    - billing_agent
+    - admin
+  admin_agent:
+    - admin
+
+tools:
+  lookup_order:
+    - customer
+    - support_agent
+    - billing_agent
+    - admin
+  list_customer_orders:
+    - support_agent
+    - billing_agent
+    - admin
+  get_product:
+    - customer
+    - support_agent
+    - billing_agent
+    - admin
+  issue_refund:
+    - billing_agent
+    - admin
+  purge_customer_data:
+    - admin
+
+# Which data classifications each role may see in clear text.
+data_clearance:
+  customer:
+    - public
+  support_agent:
+    - public
+    - internal
+  billing_agent:
+    - public
+    - internal
+    - pii
+  admin:
+    - public
+    - internal
+    - pii
+
+# Model stages allowed for live chat traffic.
+allowed_model_stages:
+  - production
