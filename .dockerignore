@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+venv
+data
+docs
+tests
+evaluation
+mlruns
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml

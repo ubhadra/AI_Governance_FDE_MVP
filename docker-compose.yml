@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: ai-governance-fde-mvp:local
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - governance-data:/data
+    restart: unless-stopped
+
+volumes:
+  governance-data:
