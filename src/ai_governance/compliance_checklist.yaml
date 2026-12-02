@@ -1,0 +1,49 @@
+items:
+  - id: NIST-GV-1
+    framework: NIST AI RMF
+    title: Govern — roles and accountability for AI system actors
+    evidence_key: identity
+  - id: NIST-MAP-1
+    framework: NIST AI RMF
+    title: Map — intended use and risk tier documented for models
+    evidence_key: model
+  - id: NIST-MEASURE-1
+    framework: NIST AI RMF
+    title: Measure — runtime monitoring and audit evidence collected
+    evidence_key: audit
+  - id: NIST-MANAGE-1
+    framework: NIST AI RMF
+    title: Manage — kill switch and denial paths for unsafe behaviour
+    evidence_key: identity
+  - id: ISO-5.2
+    framework: ISO 42001
+    title: AI policy established and enforced through a central engine
+    evidence_key: policy
+  - id: ISO-6.1
+    framework: ISO 42001
+    title: Risk treatment via model stage gates and tool authorisation
+    evidence_key: tool_authz
+  - id: ISO-8.2
+    framework: ISO 42001
+    title: Data quality / classification controls for AI inputs
+    evidence_key: data
+  - id: EU-Art9
+    framework: EU AI Act
+    title: Risk management — layered controls before model execution
+    evidence_key: guardrails
+  - id: EU-Art14
+    framework: EU AI Act
+    title: Human oversight — operators can revoke access and review traces
+    evidence_key: human_oversight
+  - id: EU-Art12
+    framework: EU AI Act
+    title: Record-keeping — tamper-evident logs of governance decisions
+    evidence_key: audit
+  - id: OWASP-ASI01
+    framework: OWASP Agentic Top 10
+    title: Goal hijacking / prompt injection blocked at input guardrail
+    evidence_key: guardrails
+  - id: OWASP-ASI02
+    framework: OWASP Agentic Top 10
+    title: Tool misuse prevented by per-tool authorisation
+    evidence_key: tool_authz
